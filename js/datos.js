@@ -20,7 +20,7 @@ async function cargarDatos() {
         torneos = datos.Torneos || [];
         equipos = datos.Equipos || [];
         partidos = datos.Partidos || [];
-        configuracion = datos.Configuracion.find(
+        configuracion = (datos.Configuracion || []).find(
         config => config.idTorneo === "TOR001"
         ) || {};
         goleadores = datos.Goleadores || [];
@@ -30,6 +30,7 @@ async function cargarDatos() {
         mostrarPosiciones();
         mostrarPartidos();
         mostrarGoleadores();
+        mostrarCuadroEliminatorias();
 
         console.log("Datos de Liga D91 cargados correctamente");
         console.log("Torneos:", torneos);
